@@ -1,5 +1,5 @@
 from PIL import Image
-from io import BytesIO
+from typing import BinaryIO
 from torchvision import transforms
 import logging
 
@@ -12,7 +12,7 @@ transform = transforms.Compose([
 
 logger = logging.getLogger(__name__)
 
-def transform_to_input(bio: BytesIO):
+def transform_to_input(bio: BinaryIO):
     img = Image.open(bio).convert('RGB')
     tsr = transform(img)
     input_batch = tsr.unsqueeze(0)

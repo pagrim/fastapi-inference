@@ -1,6 +1,6 @@
 import torch
 from fastapi.testclient import TestClient
-from app import app, transform_to_input, calculate_prediction
+from app import app, calculate_prediction
 
 client = TestClient(app)
 
