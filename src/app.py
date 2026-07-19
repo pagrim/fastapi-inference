@@ -3,6 +3,7 @@ from fastapi import FastAPI
 import torch
 from fastapi_inference.byte_io import build_bytes_io, fetch_labels
 from fastapi_inference.transform import transform_to_input
+from fastapi_inference.predict import calculate_prediction
 import logging
 
 
@@ -31,15 +32,6 @@ def predict(request: dict):
     labels = fetch_labels()
     predicted_category = calculate_prediction(output, labels)
     return {"prediction": predicted_category}
-
-def calculate_prediction(output, labels):
-    logger.debug("Output shape: %s", output.shape)
-    probs = torch.nn.functional.softmax(output[0], dim=0)
-    logger.debug("Probs shape %s", probs.shape)
-    max_idx = torch.argmax(probs)
-    logger.debug("Max index: %d", max_idx)
-    predicted_category = str(labels[max_idx])
-    return predicted_category
 
 
 

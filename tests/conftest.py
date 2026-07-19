@@ -11,8 +11,3 @@ def test_image():
     f = open(Path(__file__).parent / "resources" / "dog.jpg", "rb")
     yield f
     f.close()
-
-
-@pytest.fixture
-def test_labels():
-    return ["cat", "dog", "bear", "lizard", "sealion"]
