@@ -1,7 +1,7 @@
 [project]
 name = "fastapi-inference"
 version = "0.1.0"
-description = "Add your description here"
+description = "Demo fastapi best practices for serving ML inference"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
