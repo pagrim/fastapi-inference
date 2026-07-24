@@ -1,5 +1,7 @@
-from fastapi_inference.transform import transform_to_input
 import torch
+
+from fastapi_inference.transform import transform_to_input
+
 
 def test_transform(test_image):
     model_input = transform_to_input(test_image)

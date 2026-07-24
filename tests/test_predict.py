@@ -1,10 +1,13 @@
-import torch
-from fastapi_inference.predict import calculate_prediction
 import pytest
+import torch
+
+from fastapi_inference.predict import calculate_prediction
+
 
 @pytest.fixture
 def test_labels():
     return ["cat", "dog", "bear", "lizard", "sealion"]
+
 
 def test_calculate_prediction(test_labels):
     mock_probs = torch.tensor([0.1, 0.2, 0.4, 0.1, 0.2])

@@ -1,9 +1,12 @@
-import pytest
 from pathlib import Path
+
+import pytest
+
 
 @pytest.fixture
 def test_url():
     return "https://github.com/pytorch/hub/raw/master/images/dog.jpg"
+
 
 # Local fixture with the image above
 @pytest.fixture

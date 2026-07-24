@@ -1,7 +1,9 @@
 from fastapi.testclient import TestClient
+
 from app import app
 
 client = TestClient(app)
+
 
 def test_predict(test_url):
     response = client.post("/predict", json={"image_url": test_url})

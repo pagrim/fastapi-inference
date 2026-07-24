@@ -1,7 +1,9 @@
 import logging
+
 import torch
 
 logger = logging.getLogger(__name__)
+
 
 def calculate_prediction(output, labels):
     logger.debug("Output shape: %s", output.shape)
