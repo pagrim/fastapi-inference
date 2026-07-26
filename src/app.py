@@ -2,7 +2,8 @@ import logging
 from contextlib import asynccontextmanager
 
 import torch
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from pydantic import BaseModel
 
 from fastapi_inference.byte_io import build_bytes_io, fetch_labels
 from fastapi_inference.predict import calculate_prediction
@@ -39,15 +40,23 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
+class PredictionRequest(BaseModel):
+    image_url: str
+
+
+class PredictionResponse(BaseModel):
+    prediction: str
+
+
 @app.post("/predict")
-def predict(request: dict):
-    image_url = request["image_url"]
+def predict(request: PredictionRequest, fast_api_request: Request):
+    image_url = request.image_url
     logger.info("Received image_url: %s", image_url)
     bio = build_bytes_io(image_url)
-    model = app.state.model
+    model = fast_api_request.app.state.model
     model_input = transform_to_input(bio)
     output = model(model_input)
     logger.debug("Output shape: %s", output.shape)
-    labels = app.state.labels
+    labels = fast_api_request.app.state.labels
     predicted_category = calculate_prediction(output, labels)
-    return {"prediction": predicted_category}
+    return PredictionResponse(prediction=predicted_category)
