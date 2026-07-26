@@ -1,4 +1,5 @@
 import logging
+from contextlib import asynccontextmanager
 
 import torch
 from fastapi import FastAPI
@@ -24,7 +25,16 @@ def load_model():
     return model
 
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.model = load_model()
+    app.state.labels = fetch_labels()
+    logger.info("Started application, loaded model and labels")
+    yield
+    logger.info("Finished application")
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 @app.post("/predict")
@@ -32,10 +42,10 @@ def predict(request: dict):
     image_url = request["image_url"]
     logger.info("Received image_url: %s", image_url)
     bio = build_bytes_io(image_url)
-    model = load_model()
+    model = app.state.model
     model_input = transform_to_input(bio)
     output = model(model_input)
     logger.debug("Output shape: %s", output.shape)
-    labels = fetch_labels()
+    labels = app.state.labels
     predicted_category = calculate_prediction(output, labels)
     return {"prediction": predicted_category}
