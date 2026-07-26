@@ -31,6 +31,8 @@ async def lifespan(app: FastAPI):
     app.state.labels = fetch_labels()
     logger.info("Started application, loaded model and labels")
     yield
+    app.state.model = None
+    app.state.labels = None
     logger.info("Finished application")
 
 
