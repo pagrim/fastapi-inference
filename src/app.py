@@ -2,7 +2,7 @@ import logging
 from contextlib import asynccontextmanager
 
 import torch
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from pydantic import BaseModel
 
 from fastapi_inference.byte_io import build_bytes_io, fetch_labels
@@ -60,3 +60,8 @@ def predict(request: PredictionRequest, fast_api_request: Request):
     labels = fast_api_request.app.state.labels
     predicted_category = calculate_prediction(output, labels)
     return PredictionResponse(prediction=predicted_category)
+
+
+@app.get("/health")
+def health():
+    return Response(content="ok", status_code=200)
